@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Tráfego Pago - Proposta Estratégica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards;
+        }
+
+        .slide:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .slide h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .slide h3 {
+            color: #4a5568;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table tr:hover {
+            background-color: #f8f9ff;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .metric-box {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .metric-box h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .strategy-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .platform {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 2s ease;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .slide h1 {
+                font-size: 2em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Slide 1: Capa -->
+        <div class="slide">
+            <h1>🚀 GESTÃO DE TRÁFEGO PAGO</h1>
+            <div style="text-align: center; margin: 30px 0;">
+                <div class="metric-box">
+                    <h3>R$ 600/mês</h3>
+                    <p>Investimento Estratégico</p>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <p style="font-size: 1.2em; color: #4a5568; margin-bottom: 20px;">
+                    <strong>Proposta Estratégica Completa</strong><br>
+                    Maximizando Resultados com Orçamento Otimizado
+                </p>
+                <div class="platform">Meta Ads</div>
+                <div class="platform">Google Ads</div>
+                <div class="platform">Analytics</div>
+                <div class="platform">Pixel Perfect</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Distribuição do Orçamento -->
+        <div class="slide">
+            <h2>💰 Distribuição Estratégica do Orçamento</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Investimento</th>
+                        <th>% do Total</th>
+                        <th>Objetivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Meta Ads (Facebook/Instagram)</strong></td>
+                        <td><span class="highlight">R$ 350</span></td>
+                        <td>58%</td>
+                        <td>Conversões + Awareness</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Ads</strong></td>
+                        <td><span class="highlight">R$ 200</span></td>
+                        <td>33%</td>
+                        <td>Busca + Display</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ferramentas/Testes</strong></td>
+                        <td><span class="highlight">R$ 50</span></td>
+                        <td>9%</td>
+                        <td>Otimização + Analytics</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>📱 Meta Ads - R$ 350</h3>
+                    <p><strong>Estratégia:</strong> Funil completo com remarketing</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 58%"></div>
+                    </div>
+                    <p>• Topo: R$ 150 (Awareness)<br>
+                    • Meio: R$ 100 (Consideração)<br>
+                    • Fundo: R$ 100 (Conversão)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🔍 Google Ads - R$ 200</h3>
+                    <p><strong>Estratégia:</strong> Captura de demanda aquecida</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 33%"></div>
+                    </div>
+                    <p>• Search: R$ 120 (Palavras-chave)<br>
+                    • Display: R$ 50 (Remarketing)<br>
+                    • Shopping: R$ 30 (Produtos)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Ferramentas e Stack -->
+        <div class="slide">
+            <h2>🛠️ Stack de Ferramentas</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>📊 Analytics & Tracking</h3>
+                    <p><strong>Google Analytics 4</strong> - Análise completa<br>
+                    <strong>Meta Pixel</strong> - Tracking FB/IG<br>
+                    <strong>Google Tag Manager</strong> - Gerenciamento<br>
+                    <strong>Hotjar</strong> - Comportamento do usuário</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎨 Criativos & Design</h3>
+                    <p><strong>Canva Pro</strong> - Design de anúncios<br>
+                    <strong>Figma</strong> - Layouts e mockups<br>
+                    <strong>Unsplash</strong> - Banco de imagens<br>
+                    <strong>Loom</strong> - Vídeos explicativos</p>
+                </div>
+                
+                <div class="card">
+                    <h3>⚡ Otimização & Automação</h3>
+                    <p><strong>Facebook Business</strong> - Gestão Meta<br>
+                    <strong>Google Ads Editor</strong> - Gestão em lote<br>
+                    <strong>Zapier</strong> - Automações<br>
+                    <strong>Google Sheets</strong> - Relatórios</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Monitoramento</h3>
+                    <p><strong>Google Data Studio</strong> - Dashboards<br>
+                    <strong>Meta Business Suite</strong> - Relatórios<br>
+                    <strong>SEMrush</strong> - Pesquisa de palavras<br>
+                    <strong>Similar Web</strong> - Inteligência competitiva</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Estratégias Detalhadas -->
+        <div class="slide">
+            <h2>🎯 Estratégias de Implementação</h2>
+            
+            <div class="strategy-item">
+                <h3>1️⃣ Fase de Setup e Estruturação (Semana 1-2)</h3>
+                <p><strong>Objetivo:</strong> Criar base sólida para campanhas</p>
+                <p>✅ Configuração do Pixel do Facebook e Google Analytics<br>
+                ✅ Estruturação de campanhas por objetivo<br>
+                ✅ Criação de públicos personalizados<br>
+                ✅ Setup de conversões e eventos</p>
+            </div>
+            
+            <div class="strategy-item">
+                <h3>2️⃣ Lançamento e Testes (Semana 3-4)</h3>
+                <p><strong>Objetivo:</strong> Validar hipóteses com testes A/B</p>
+                <p>🔄 Teste de criativos (imagens vs vídeos)<br>
+                🔄 Teste de copy (benefício vs problema)<br>
+                🔄 Teste de públicos (lookalike vs interesses)<br>
+                🔄 Teste de posicionamentos</p>
+            </div>
+            
+            <div class="strategy-item">
+                <h3>3️⃣ Otimização e Scale (Semana 5+)</h3>
+                <p><strong>Objetivo:</strong> Escalar campanhas vencedoras</p>
+                <p>📈 Aumento de orçamento em campanhas performantes<br>
+                📈 Criação de lookalikes dos melhores compradores<br>
+                📈 Expansão de palavras-chave no Google<br>
+                📈 Remarketing estruturado por tempo</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Funil de Conversão -->
+        <div class="slide">
+            <h2>🔄 Funil de Conversão Estruturado</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>TOPO - Consciência (R$ 150)</h3>
+                    <p><strong>Meta:</strong> Alcançar novos usuários interessados no segmento<br>
+                    <strong>Formato:</strong> Vídeos curtos + carrossel de imagens<br>
+                    <strong>Público:</strong> Interesses amplos + lookalike 1%<br>
+                    <strong>KPI:</strong> CPM baixo + CTR alto (>1.5%)</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>MEIO - Consideração (R$ 100)</h3>
+                    <p><strong>Meta:</strong> Nutrir leads que interagiram<br>
+                    <strong>Formato:</strong> Conteúdo educativo + depoimentos<br>
+                    <strong>Público:</strong> Visitantes do site + engajamento<br>
+                    <strong>KPI:</strong> Tempo no site + páginas/sessão</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>FUNDO - Conversão (R$ 200)</h3>
+                    <p><strong>Meta:</strong> Converter em vendas/leads<br>
+                    <strong>Formato:</strong> Ofertas diretas + urgência<br>
+                    <strong>Público:</strong> Remarketing + carrinho abandonado<br>
+                    <strong>KPI:</strong> ROAS >4x + CPA baixo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Projeção de Resultados -->
+        <div class="slide">
+            <h2>📊 Projeção de Resultados</h2>
+            <div class="grid">
+                <div class="metric-box" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                    <h3>2.400+</h3>
+                    <p>Pessoas Alcançadas/mês</p>
+                </div>
+                <div class="metric-box" style="background: linear-gradient(135deg, #fc466b, #3f5efb);">
+                    <h3>120+</h3>
+                    <p>Cliques Qualificados</p>
+                </div>
+                <div class="metric-box" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                    <h3>15-25</h3>
+                    <p>Conversões Esperadas</p>
+                </div>
+                <div class="metric-box" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                    <h3>4x+</h3>
+                    <p>ROAS Meta</p>
+                </div>
+            </div>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Meta Mês 1</th>
+                        <th>Meta Mês 2</th>
+                        <th>Meta Mês 3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CPC Médio</strong></td>
+                        <td>R$ 2,50</td>
+                        <td>R$ 2,20</td>
+                        <td>R$ 2,00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CTR</strong></td>
+                        <td>1,2%</td>
+                        <td>1,5%</td>
+                        <td>1,8%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Taxa de Conversão</strong></td>
+                        <td>2,5%</td>
+                        <td>3,0%</td>
+                        <td>3,5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROAS</strong></td>
+                        <td>3x</td>
+                        <td>4x</td>
+                        <td>5x+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 7: Cronograma -->
+        <div class="slide">
+            <h2>📅 Cronograma de Execução</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Semana 1: Diagnóstico e Setup</h3>
+                    <p>• Auditoria da situação atual<br>
+                    • Instalação de pixels e conversões<br>
+                    • Configuração do Google Analytics<br>
+                    • Criação de públicos base</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Semana 2: Criação de Campanhas</h3>
+                    <p>• Desenvolvimento de criativos<br>
+                    • Estruturação das campanhas<br>
+                    • Configuração de lances e orçamentos<br>
+                    • Setup de relatórios automáticos</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Semana 3-4: Testes e Validação</h3>
+                    <p>• Lançamento das campanhas<br>
+                    • Monitoramento diário<br>
+                    • Testes A/B de elementos<br>
+                    • Primeiras otimizações</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Mês 2+: Otimização e Scale</h3>
+                    <p>• Análise de performance<br>
+                    • Scaling de campanhas vencedoras<br>
+                    • Criação de novas variações<br>
+                    • Relatórios mensais detalhados</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Relatórios e KPIs -->
+        <div class="slide">
+            <h2>📈 Relatórios e Acompanhamento</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>📊 Dashboard em Tempo Real</h3>
+                    <p>• Google Data Studio personalizado<br>
+                    • Métricas atualizadas automaticamente<br>
+                    • Visão consolidada de todas as plataformas<br>
+                    • Acesso 24/7 para acompanhamento</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📱 Relatórios Semanais</h3>
+                    <p>• Performance das campanhas<br>
+                    • Análise de criativos<br>
+                    • Otimizações realizadas<br>
+                    • Próximos passos</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📊 Análise Mensal</h3>
+                    <p>• ROI detalhado por campanha<br>
+                    • Insights estratégicos<br>
+                    • Recomendações de melhoria<br>
+                    • Planejamento do próximo mês</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🎯 KPIs Principais</h3>
+                    <p>• ROAS (Return on Ad Spend)<br>
+                    • CPA (Custo por Aquisição)<br>
+                    • LTV (Lifetime Value)<br>
+                    • Taxa de Conversão</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Vantagens Competitivas -->
+        <div class="slide">
+            <h2>🏆 Diferenciais da Nossa Gestão</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🎯 Foco em Performance</h3>
+                    <p>Não apenas gastamos sua verba, <strong>geramos resultados mensuráveis</strong>. Cada real investido é otimizado para máximo retorno.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🧠 Inteligência de Dados</h3>
+                    <p>Decisões baseadas em dados reais, não achismos. <strong>Analytics avançado</strong> para insights precisos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>⚡ Agilidade e Flexibilidade</h3>
+                    <p>Adaptamos rapidamente às mudanças do mercado. <strong>Otimizações constantes</strong> para manter a performance.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📞 Comunicação Transparente</h3>
+                    <p>Você sempre saberá onde seu dinheiro está sendo investido. <strong>Relatórios claros</strong> e reuniões regulares.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Próximos Passos -->
+        <div class="slide">
+            <h2>🚀 Vamos Começar?</h2>
+            <div style="text-align: center;">
+                <div class="metric-box" style="background: linear-gradient(135deg, #667eea, #764ba2); margin: 30px auto; max-width: 400px;">
+                    <h3>Investimento Total</h3>
+                    <p style="font-size: 2em; margin: 10px 0;"><strong>R$ 600/mês</strong></p>
+                    <p>Gerenciamento Completo de Tráfego Pago</p>
+                </div>
+                
+                <div style="background: #f7fafc; padding: 30px; border-radius: 15px; margin: 20px 0;">
+                    <h3 style="color: #2d3748; margin-bottom: 15px;">✅ O que está incluído:</h3>
+                    <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                        <p>• Setup completo das campanhas em Meta Ads e Google Ads<br>
+                        • Criação e teste de criativos<br>
+                        • Otimização contínua baseada em dados<br>
+                        • Relatórios semanais e mensais<br>
+                        • Dashboard personalizado em tempo real<br>
+                        • Suporte direto via WhatsApp<br>
+                        • Reuniões mensais de estratégia</p>
+                    </div>
+                </div>
+                
+                <button class="cta-button" onclick="alert('Entre em contato para dar início à nossa parceria!')">
+                    💬 INICIAR PROJETO AGORA
+                </button>
+                
+                <p style="margin-top: 20px; color: #718096;">
+                    <strong>Prazo para início:</strong> 48 horas após aprovação<br>
+                    <strong>Primeiros resultados:</strong> 7-14 dias
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animação suave ao carregar
+        window.addEventListener('load', function() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                slide.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+
+        // Progresso das barras
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 500);
+                });
+            }, 1000);
+        });
+
+        // Efeito hover nos cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
